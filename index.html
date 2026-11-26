@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eee5d7">
+  <title>Usahakan Rumah Itu | Sebuah Rumah, Pelan-Pelan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#eee5d7;
+      --paper-deep:#e2d4c0;
+      --ink:#33281f;
+      --muted:#817264;
+      --terracotta:#a65e43;
+      --olive:#73785a;
+      --gold:#d59a52;
+      --line:rgba(70,52,39,.18);
+      --serif:'Playfair Display', Georgia, serif;
+      --sans:'DM Sans', Arial, sans-serif;
+      --mono:'DM Mono', monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;background:var(--paper);color:var(--ink)}
+    body{font-family:var(--sans);overflow:hidden}
+    button{font:inherit;color:inherit}
+    button:focus-visible{outline:2px solid var(--terracotta);outline-offset:4px}
+    .page{height:100svh;min-height:580px;display:grid;grid-template-rows:62px minmax(0,1fr) 116px;overflow:hidden;position:relative;background:
+      radial-gradient(ellipse at 5% 10%,rgba(255,255,255,.6),transparent 38%),
+      linear-gradient(135deg,#f1e9dd 0%,#e9dece 54%,#e4d7c5 100%)}
+    .page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.26'/%3E%3C/svg%3E");z-index:5}
+    .masthead{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,62px);border-bottom:1px solid var(--line);position:relative;z-index:6}
+    .brand,.edition{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#6e5b4c}
+    .brand strong{font-weight:500;color:var(--terracotta)}
+    .edition{display:flex;align-items:center;gap:12px}
+    .edition:before{content:"";width:26px;height:1px;background:var(--terracotta)}
+
+    .experience{display:grid;grid-template-columns:minmax(300px,.82fr) minmax(480px,1.18fr);gap:clamp(24px,5vw,86px);align-items:center;padding:clamp(24px,4vh,52px) clamp(24px,6vw,92px);min-height:0;position:relative;z-index:2}
+    .copy{max-width:500px;position:relative;z-index:3;padding-bottom:2vh}
+    .kicker{font:10px var(--mono);letter-spacing:.2em;color:var(--terracotta);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+    .kicker:before{content:"";width:30px;height:1px;background:currentColor}
+    h1{font:400 clamp(42px,5.5vw,78px)/1.05 var(--serif);letter-spacing:-.045em;margin:0 0 22px;max-width:510px}
+    h1 em{font-weight:400;color:var(--terracotta)}
+    .intro-copy{font:400 clamp(14px,1.15vw,17px)/1.85 var(--sans);color:#746556;max-width:340px;margin:0 0 32px}
+    .enter{display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(91,66,48,.42);border-radius:100px;padding:13px 19px;background:rgba(255,255,255,.22);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .3s,transform .3s,border-color .3s}
+    .enter:hover{background:rgba(255,255,255,.65);transform:translateY(-2px);border-color:var(--terracotta)}
+    .enter .arrow{font-size:17px;line-height:10px;color:var(--terracotta)}
+    .lyric-panel{display:none;min-height:188px;max-width:490px;border-top:1px solid var(--line);padding-top:24px;animation:rise .7s both}
+    .page.is-playing .intro-block{display:none}
+    .page.is-playing .lyric-panel{display:block}
+    .chapter{font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);margin:0 0 18px}
+    .lyric{font:400 clamp(28px,3.25vw,47px)/1.22 var(--serif);letter-spacing:-.025em;margin:0;max-width:520px;min-height:2.44em;transition:opacity .24s,transform .24s}
+    .lyric.changing{opacity:0;transform:translateY(8px)}
+    .lyric-note{font:12px/1.7 var(--sans);color:#877766;margin-top:17px;max-width:350px}
+    .folio{position:absolute;left:clamp(24px,6vw,92px);bottom:clamp(18px,3vh,38px);font:9px var(--mono);letter-spacing:.14em;color:#9b8976;text-transform:uppercase}
+
+    /* Ilustrasi ruang, seluruhnya dibuat dengan CSS agar tidak perlu aset gambar tambahan. */
+    .scene-frame{height:min(70vh,690px);min-height:400px;max-height:730px;position:relative;overflow:hidden;border-radius:4px;background:#c8a586;box-shadow:0 28px 70px rgba(75,48,29,.17),0 5px 14px rgba(75,48,29,.09);isolation:isolate;transform:translateZ(0)}
+    .room{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#cda987 0%,#dfbd96 57%,#9c7659 57.2%,#805e48 100%);transition:filter 2s}
+    .wall-light{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 34%,rgba(255,225,170,.45),transparent 47%);opacity:.9;transition:opacity 2s}
+    .window{position:absolute;left:9%;top:9%;width:41%;height:47%;background:linear-gradient(180deg,#dca879 0%,#efc18b 48%,#bc8266 100%);border:11px solid #6e5946;box-shadow:inset 0 0 0 3px rgba(255,235,204,.42),0 10px 25px rgba(57,35,22,.19);overflow:hidden;transition:filter 2s,background 2s}
+    .window:before,.window:after{content:"";position:absolute;background:rgba(93,72,55,.8);z-index:2}
+    .window:before{width:5px;top:0;bottom:0;left:50%}
+    .window:after{height:5px;left:0;right:0;top:52%}
+    .sun-disc{position:absolute;width:27%;aspect-ratio:1;border-radius:50%;background:#f6d39b;right:13%;top:22%;box-shadow:0 0 45px 18px rgba(255,213,157,.26);transition:transform 2s,opacity 2s}
+    .horizon{position:absolute;left:-5%;right:-5%;height:26%;bottom:0;background:linear-gradient(180deg,rgba(123,107,78,.1),rgba(84,83,62,.65));clip-path:polygon(0 62%,12% 42%,25% 54%,40% 22%,57% 55%,72% 34%,88% 51%,100% 28%,100% 100%,0 100%)}
+    .window-city{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(90deg,transparent 0 8%,rgba(81,70,58,.52) 8% 12%,transparent 12% 17%,rgba(81,70,58,.42) 17% 24%,transparent 24% 33%,rgba(81,70,58,.5) 33% 40%,transparent 40% 53%,rgba(81,70,58,.52) 53% 59%,transparent 59% 70%,rgba(81,70,58,.44) 70% 78%,transparent 78%);clip-path:polygon(0 40%,10% 40%,10% 4%,22% 4%,22% 33%,35% 33%,35% 0,48% 0,48% 26%,63% 26%,63% 8%,76% 8%,76% 43%,90% 43%,90% 18%,100% 18%,100% 100%,0 100%);opacity:.55}
+    .curtain{position:absolute;top:6%;height:51%;width:8%;background:linear-gradient(90deg,#a96e53,#ca9470 50%,#93644f);filter:drop-shadow(5px 5px 8px rgba(66,41,28,.18));z-index:1;transition:transform 1.5s}
+    .curtain.left{left:5%;clip-path:polygon(0 0,100% 0,84% 100%,18% 100%)}.curtain.right{left:46%;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
+    .floor{position:absolute;left:-10%;right:-10%;bottom:-7%;height:52%;background:repeating-linear-gradient(90deg,rgba(67,43,29,.12) 0 1px,transparent 1px 17%),linear-gradient(180deg,#ad8360,#79563f);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);z-index:0}
+    .baseboard{position:absolute;left:0;right:0;top:56.8%;height:7px;background:#6e4f3c;box-shadow:0 4px 8px rgba(44,28,19,.14);z-index:1}
+    .rug{position:absolute;left:18%;bottom:5%;width:68%;height:23%;background:rgba(211,183,145,.72);border:2px solid rgba(93,68,48,.28);border-radius:50%;transform:rotate(-3deg);box-shadow:inset 0 0 0 8px rgba(244,222,190,.18);z-index:1;transition:opacity 1s}
+    .rug:after{content:"";position:absolute;inset:11px 14px;border:1px solid rgba(104,75,54,.25);border-radius:50%}
+    .sideboard{position:absolute;left:3%;bottom:26%;width:25%;height:13%;background:linear-gradient(180deg,#9c6b4d,#67452f);border:3px solid #704c34;box-shadow:0 12px 17px rgba(47,30,19,.22);z-index:3;transition:opacity .8s,transform .8s}
+    .sideboard:before{content:"";position:absolute;left:0;right:0;top:44%;height:3px;background:#543a2c;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .sideboard:after{content:"";position:absolute;left:9%;right:9%;top:12%;bottom:12%;border-left:1px solid rgba(240,207,165,.3);border-right:1px solid rgba(240,207,165,.3)}
+    .book-stack{position:absolute;left:7%;bottom:40%;width:15%;height:5%;background:#d7c1a0;border-bottom:4px solid #9f674d;z-index:4;transform:rotate(-4deg);box-shadow:0 4px 5px rgba(50,30,15,.18)}
+    .vase{position:absolute;left:18%;bottom:40%;width:8%;height:14%;background:linear-gradient(90deg,#79806a,#adb08a 55%,#72785f);border-radius:35% 35% 42% 42% / 20% 20% 40% 40%;z-index:4;box-shadow:inset -5px 0 7px rgba(37,43,26,.16)}
+    .vase:before{content:"";position:absolute;width:37%;height:18%;left:32%;top:-12%;background:#85896c;border-radius:2px 2px 0 0}
+    .sprig{position:absolute;left:22%;bottom:53%;width:1px;height:22%;background:#5f6648;transform:rotate(8deg);z-index:4;transform-origin:bottom}
+    .sprig:before,.sprig:after{content:"";position:absolute;width:22px;height:9px;background:#7a8059;border-radius:100% 0 100% 0;left:-17px;top:19%;transform:rotate(-28deg)}
+    .sprig:after{left:1px;top:49%;transform:rotate(28deg)}
+    .pendant{position:absolute;top:0;left:61%;width:2px;height:23%;background:#66503e;z-index:5;transition:height 1s}
+    .pendant:after{content:"";position:absolute;width:86px;height:34px;left:50%;bottom:-3px;transform:translateX(-50%);background:linear-gradient(180deg,#8c684a,#60452f);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);filter:drop-shadow(0 5px 7px rgba(50,31,18,.2))}
+    .lamp-glow{position:absolute;left:61%;top:18%;width:34%;height:48%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,215,147,.48),rgba(255,203,127,.13) 35%,transparent 72%);z-index:2;opacity:.08;transition:opacity 2s}
+
+    .table{position:absolute;left:34%;bottom:27%;width:61%;height:19%;z-index:5;transition:transform 1.2s,filter 1.2s}
+    .table-top{position:absolute;inset:0 0 38%;background:linear-gradient(180deg,#a97850,#805337);border-radius:48% 48% 8% 8% / 44% 44% 15% 15%;box-shadow:0 13px 15px rgba(40,24,14,.28),inset 0 3px 0 rgba(255,219,176,.24);transform:perspective(250px) rotateX(5deg)}
+    .table-apron{position:absolute;left:9%;right:9%;top:54%;height:12%;background:#69452e;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%)}
+    .table-leg{position:absolute;top:58%;height:65%;width:4%;background:linear-gradient(90deg,#563a29,#8a5f3f);z-index:-1}
+    .table-leg.one{left:16%;transform:skew(-4deg)}.table-leg.two{right:16%;transform:skew(4deg)}
+    .runner{position:absolute;left:28%;top:8%;width:44%;height:23%;background:rgba(226,202,165,.72);border-radius:50%;transform:rotate(-1deg)}
+    .plate{position:absolute;top:4%;width:11%;height:38%;border-radius:50%;background:#e7dbc4;border:2px solid rgba(134,104,74,.46);box-shadow:0 2px 3px rgba(40,25,12,.15)}
+    .plate.one{left:14%}.plate.two{right:14%}
+    .plate:after{content:"";position:absolute;inset:4px;border:1px solid rgba(151,121,86,.42);border-radius:50%}
+    .glass{position:absolute;top:-6%;width:3%;height:33%;border:1px solid rgba(240,228,205,.85);border-top:0;border-radius:0 0 6px 6px;filter:drop-shadow(0 2px 2px rgba(40,26,16,.2))}
+    .glass:after{content:"";position:absolute;width:1px;height:13px;background:rgba(235,222,199,.85);left:50%;top:100%}
+    .glass.one{left:31%}.glass.two{right:31%}
+    .chair{position:absolute;bottom:32%;width:17%;height:29%;z-index:4;transition:transform 1.2s}
+    .chair:before{content:"";position:absolute;left:8%;right:8%;top:0;height:79%;border:7px solid #684831;border-bottom:0;border-radius:18px 18px 2px 2px;background:linear-gradient(90deg,#98704d,#b1865e 50%,#80573b)}
+    .chair:after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:30%;background:#6e4b32;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
+    .chair.left-chair{left:26%;transform:rotate(-7deg)}.chair.right-chair{right:4%;transform:rotate(7deg)}
+    .candle{position:absolute;left:49%;top:-13%;width:9px;height:22px;background:#ead8b7;border-radius:2px;z-index:2}
+    .candle:before{content:"";position:absolute;top:-8px;left:2px;width:5px;height:9px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#ffd27f;box-shadow:0 0 14px 6px rgba(255,186,91,.48)}
+    .table-setting{opacity:.12;transition:opacity 1.6s}
+    .floorplan{position:absolute;inset:8% 8% 10% 8%;z-index:8;opacity:0;pointer-events:none;transition:opacity 1s}
+    .floorplan svg{width:100%;height:100%;overflow:visible}
+    .room-caption{position:absolute;right:5%;top:7%;z-index:9;font:9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,245,227,.74);writing-mode:vertical-rl}
+    .scene-stamp{position:absolute;left:5%;bottom:5%;z-index:9;color:rgba(255,245,227,.82);font:9px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+    .sunbeam{position:absolute;right:0;top:7%;width:55%;height:68%;background:linear-gradient(130deg,transparent 25%,rgba(255,226,178,.16),transparent 67%);z-index:2;transform:skewX(-15deg);transition:opacity 2s}
+    .night-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,42,46,.12),rgba(32,31,29,.4));z-index:7;opacity:0;transition:opacity 2s;pointer-events:none}
+
+
+    /* Bingkai foto kenangan yang berganti mengikuti perjalanan lagu. */
+    .memory-frame{position:absolute;z-index:10;left:53%;top:26%;width:30%;height:27%;transform:rotate(.5deg);padding:8px 8px 24px;background:#f3e7d1;box-shadow:0 18px 38px rgba(40,25,14,.34),0 3px 8px rgba(40,25,14,.2);border:1px solid rgba(104,75,49,.24);transition:transform .7s ease,box-shadow .7s ease}
+    .memory-frame:before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:76px;height:20px;background:rgba(184,143,99,.72);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);z-index:2}
+    .memory-photo{width:100%;height:100%;object-fit:cover;display:block;opacity:1;transition:opacity .65s ease,transform 1.2s ease;filter:sepia(.08) saturate(.88)}
+    .memory-frame.is-changing .memory-photo{opacity:0;transform:scale(1.035)}
+    .memory-caption{position:absolute;bottom:13px;left:0;right:0;text-align:center;font:italic 14px var(--serif);color:#765a43;letter-spacing:.03em}
+    .memory-count{position:absolute;right:15px;bottom:15px;font:8px var(--mono);letter-spacing:.12em;color:#987b5e}
+    .scene-frame.phase-evening .memory-frame,.scene-frame.phase-talk .memory-frame,.scene-frame.phase-end .memory-frame{transform:rotate(1deg) scale(.97);box-shadow:0 20px 48px rgba(18,14,12,.48)}
+    @media(max-width:700px){.memory-frame{left:53%;top:26%;width:30%;height:27%;padding:6px 6px 20px}.memory-caption{font-size:8px;bottom:5px}.memory-count{bottom:6px;right:7px;font-size:6px}}
+
+    /* Progress visual changes follow each lyric chapter. */
+    .scene-frame.phase-style .vase{transform:translateY(-3px) rotate(-5deg);filter:brightness(1.1)}
+    .scene-frame.phase-style .book-stack{transform:rotate(3deg) translateY(-2px)}
+    .scene-frame.phase-plan .floorplan{opacity:1}
+    .scene-frame.phase-plan .room{filter:saturate(.74)}
+    .scene-frame.phase-plan .floorplan svg path,.scene-frame.phase-plan .floorplan svg line{stroke-dasharray:500;stroke-dashoffset:0;animation:draw 2s ease both}
+    .scene-frame.phase-routine .sun-disc{transform:translate(12px,34px) scale(.75);opacity:.65}
+    .scene-frame.phase-routine .window{filter:brightness(.78) saturate(.8)}
+    .scene-frame.phase-routine .sunbeam{opacity:.35}
+    .scene-frame.phase-evening .night-overlay{opacity:1}
+    .scene-frame.phase-evening .lamp-glow{opacity:1}
+    .scene-frame.phase-evening .table-setting{opacity:1}
+    .scene-frame.phase-evening .window{background:linear-gradient(180deg,#7c7180,#424b5a 58%,#313d4a)}
+    .scene-frame.phase-evening .sun-disc{opacity:0}
+    .scene-frame.phase-evening .curtain{transform:scaleX(1.32)}
+    .scene-frame.phase-talk .night-overlay{opacity:.48}
+    .scene-frame.phase-talk .lamp-glow{opacity:1}
+    .scene-frame.phase-talk .table{transform:translateY(-5px) scale(1.025);filter:brightness(1.08)}
+    .scene-frame.phase-talk .rug{opacity:1}
+    .scene-frame.phase-talk .candle{animation:flicker 2.4s ease-in-out infinite alternate}
+    .scene-frame.phase-end .night-overlay{opacity:.72}
+    .scene-frame.phase-end .lamp-glow{opacity:.9}
+    .scene-frame.phase-end .room{filter:saturate(.65)}
+    @keyframes draw{from{stroke-dashoffset:500;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+    @keyframes flicker{to{transform:scale(.85,1.08);filter:brightness(1.3)}}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    .controls{position:relative;z-index:6;border-top:1px solid var(--line);padding:15px clamp(18px,4vw,62px) 12px;background:rgba(239,231,219,.76);backdrop-filter:blur(12px);display:grid;grid-template-columns:minmax(170px,1fr) minmax(250px,1.3fr) minmax(170px,1fr);gap:26px;align-items:center}
+    .track-info{min-width:0}
+    .track-title{font:500 12px var(--sans);letter-spacing:.02em;margin-bottom:5px}
+    .track-sub{font:9px var(--mono);letter-spacing:.1em;color:#897866;text-transform:uppercase}
+    .transport{display:flex;align-items:center;justify-content:center;gap:20px}
+    .control-button{width:30px;height:30px;border:0;background:transparent;display:grid;place-items:center;color:#786653;cursor:pointer;transition:color .2s,transform .2s}
+    .control-button:hover{color:var(--terracotta);transform:scale(1.08)}
+    .control-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .play-button{width:44px;height:44px;border-radius:50%;border:1px solid #8e6a50;background:#f6efe5;color:#654732;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(76,51,31,.09);transition:background .2s,transform .2s}
+    .play-button:hover{background:#fff9ef;transform:scale(1.05)}
+    .play-button svg{width:16px;height:16px;fill:currentColor;stroke:none}
+    .play-button .pause-icon{display:none}.page.is-playing .play-button .play-icon{display:none}.page.is-playing .play-button .pause-icon{display:block}
+    .progress-wrap{min-width:0}
+    .progress-meta{display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.04em;color:#806e5e;margin-bottom:7px}
+    .progress{height:18px;display:flex;align-items:center;cursor:pointer;touch-action:pan-y}
+    .progress-line{height:2px;width:100%;background:rgba(95,72,52,.22);position:relative}
+    .progress-fill{height:100%;width:0;background:var(--terracotta);position:relative}
+    .progress-fill:after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--terracotta);box-shadow:0 0 0 3px rgba(166,94,67,.12)}
+    .end-note{text-align:right;font:9px/1.7 var(--mono);letter-spacing:.08em;color:#8c7a67;text-transform:uppercase}
+    .status{position:absolute;right:clamp(18px,4vw,62px);top:-28px;font:9px var(--mono);color:#8a7664;letter-spacing:.04em}
+
+    @media(max-width:900px){
+      .page{grid-template-rows:54px minmax(0,1fr) 112px}
+      .experience{grid-template-columns:minmax(230px,.78fr) minmax(360px,1.22fr);gap:22px;padding:22px 28px}
+      .scene-frame{height:min(67vh,620px);min-height:360px}
+      .controls{grid-template-columns:1fr 1.3fr;gap:14px}
+      .end-note{display:none}
+    }
+    @media(max-width:650px){
+      body{overflow:hidden}
+      .page{min-height:560px;height:100svh;grid-template-rows:48px minmax(0,1fr) 118px}
+      .masthead{padding:0 17px}.brand,.edition{font-size:8px;letter-spacing:.12em}.edition{gap:7px}.edition:before{width:15px}
+      .experience{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:0;padding:12px 16px 8px;overflow:hidden}
+      .scene-frame{height:48%;min-height:235px;max-height:none;width:100%;flex:none;border-radius:3px}
+      .copy{width:100%;max-width:none;padding:18px 5px 0;min-height:0}
+      .kicker{font-size:8px;margin-bottom:8px;letter-spacing:.16em}
+      h1{font-size:clamp(36px,10vw,52px);line-height:1.02;margin-bottom:9px;max-width:100%}
+      .intro-copy{font-size:12px;line-height:1.55;margin-bottom:12px;max-width:320px}
+      .enter{padding:10px 15px;font-size:9px;gap:10px}
+      .lyric-panel{min-height:114px;padding-top:12px}
+      .chapter{font-size:8px;margin-bottom:9px}
+      .lyric{font-size:clamp(25px,7vw,34px);line-height:1.16;min-height:2.32em}
+      .lyric-note{font-size:10px;line-height:1.45;margin-top:8px}
+      .folio{display:none}
+      .window{border-width:7px}
+      .sideboard{bottom:27%;height:12%}
+      .table{bottom:27%;height:17%}
+      .chair{bottom:33%;height:26%}
+      .room-caption{font-size:7px;right:3%}
+      .scene-stamp{font-size:7px;left:3%}
+      .controls{padding:9px 15px 10px;grid-template-columns:1fr;grid-template-rows:36px 42px;gap:4px}
+      .track-info{display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .track-title{font-size:10px;margin:0;white-space:nowrap}
+      .track-sub{font-size:7px;white-space:nowrap;text-align:right}
+      .transport{grid-row:2;gap:18px}
+      .play-button{width:38px;height:38px}
+      .control-button{width:27px;height:27px}
+      .progress-wrap{position:absolute;left:15px;right:15px;top:-13px}
+      .progress-meta{font-size:8px;margin-bottom:3px}
+      .progress{height:10px}
+      .status{display:none}
+    }
+    @media(max-height:690px) and (min-width:651px){
+      .experience{padding-top:12px;padding-bottom:12px}
+      .scene-frame{height:64vh;min-height:330px}
+      h1{font-size:clamp(40px,4.8vw,66px)}
+      .lyric-panel{min-height:150px}
+      .controls{padding-top:9px;padding-bottom:8px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <header class="masthead">
+      <div class="brand"><strong>Sal Priadi</strong> &nbsp;/&nbsp; Usahakan Rumah Itu</div>
+      <div class="edition">Sebuah rumah, pelan-pelan <span>✳</span></div>
+    </header>
+
+    <main class="experience">
+      <section class="copy" aria-live="polite">
+        <div class="intro-block" id="intro">
+          <p class="kicker">Catatan tentang pulang</p>
+          <h1>Sebuah rumah,<br><em>pelan-pelan.</em></h1>
+          <p class="intro-copy">Bukan tentang rumah yang langsung jadi. Tapi tentang dua orang yang belajar memilih, menata, lalu menyisakan waktu untuk duduk bersama.</p>
+          <button class="enter" id="startButton" type="button"><span class="arrow">↗</span> Masuk ke rumah</button>
+        </div>
+        <div class="lyric-panel" id="lyricPanel">
+          <p class="chapter" id="chapter">01 / Hal-hal kecil</p>
+          <p class="lyric" id="lyric">Urusan perabotan dan wangi-wangian</p>
+          <p class="lyric-note" id="lyricNote">Hal-hal kecil yang membuat sebuah ruang terasa milik kita.</p>
+        </div>
+      </section>
+
+      <section class="scene-frame phase-decor" id="sceneFrame" aria-label="Ilustrasi ruang keluarga yang berubah mengikuti lagu">
+        <div class="room">
+          <div class="wall-light"></div>
+          <div class="window"><div class="sun-disc"></div><div class="horizon"></div><div class="window-city"></div></div>
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <div class="baseboard"></div><div class="floor"></div>
+          <div class="sunbeam"></div>
+          <div class="lamp-glow"></div><div class="pendant"></div>
+          <div class="rug"></div>
+          <div class="sideboard"></div><div class="book-stack"></div><div class="vase"></div><div class="sprig"></div>
+          <div class="table">
+            <div class="table-top"></div><div class="table-apron"></div><div class="table-leg one"></div><div class="table-leg two"></div>
+            <div class="table-setting"><div class="runner"></div><div class="plate one"></div><div class="plate two"></div><div class="glass one"></div><div class="glass two"></div><div class="candle"></div></div>
+          </div>
+          <div class="chair left-chair"></div><div class="chair right-chair"></div>
+          <div class="floorplan" aria-hidden="true">
+            <svg viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#fff1d8" stroke-width="2" opacity=".85">
+                <path d="M95 70H490V340H95V70Z"/><path d="M300 70V210H490M95 220H300V340M95 150H210V70M210 70V150H300"/>
+                <path d="M300 210H390V280H490M210 150H255V220" stroke-dasharray="5 6"/>
+                <path d="M95 55V38H490V55M78 70H60V340H78M490 356V374H95V356" opacity=".65"/>
+                <path d="M115 90h70v42h-70zM330 90h125v82H330zM125 245h135v72H125zM330 235h125v82H330z" opacity=".5"/>
+              </g>
+              <g fill="#fff1d8" opacity=".8" font-family="monospace" font-size="10" letter-spacing="2"><text x="112" y="30">DENAH KECIL / RENCANA 01</text><text x="345" y="140">RUANG MAKAN</text><text x="130" y="290">RUANG KELUARGA</text></g>
+            </svg>
+          </div>
+          <div class="night-overlay"></div>
+        </div>
+        <div class="memory-frame" id="memoryFrame" aria-label="Bingkai foto kenangan">
+          <img class="memory-photo" id="memoryPhoto" src="momen-01.jpg" alt="Foto kenangan dalam bingkai">
+          <div class="memory-caption" id="memoryCaption">hal-hal kecil yang ingin disimpan</div>
+          <div class="memory-count" id="memoryCount">01 / 05</div>
+        </div>
+        <div class="room-caption">Ruang yang kita bayangkan</div>
+        <div class="scene-stamp" id="sceneStamp">01 — memilih hal-hal kecil</div>
+      </section>
+      <div class="folio">Satu ruang. Dua cerita. Banyak hari yang akan datang.</div>
+    </main>
+
+    <footer class="controls">
+      <div class="track-info">
+        <div class="track-title">Usahakan Rumah Itu</div>
+        <div class="track-sub">Sal Priadi · sebuah visual story</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="currentTime">00:00</span><span id="duration">--:--</span></div>
+        <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Posisi lagu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+      <div class="transport">
+        <button class="control-button" id="backButton" type="button" aria-label="Mundur 5 detik"><svg viewBox="0 0 24 24"><path d="M4 7v5h5M4.8 12a7.5 7.5 0 1 1 .8 4"/><path d="M12 8v8m0-8-2 2m2-2 2 2"/></svg></button>
+        <button class="play-button" id="playButton" type="button" aria-label="Putar"><svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pause-icon" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button class="control-button" id="forwardButton" type="button" aria-label="Maju 5 detik"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M19.2 12a7.5 7.5 0 1 0-.8 4"/><path d="M12 8v8m0-8-2 2m2-2 2 2"/></svg></button>
+      </div>
+      <div class="end-note">Sampai malam<br>menjadi cerita.</div>
+      <div class="status" id="status">Tekan tombol untuk memulai audio</div>
+    </footer>
+    <audio id="audio" src="song.mp3" preload="metadata"></audio>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const audio = $('audio');
+      const page = $('page');
+      const frame = $('sceneFrame');
+      const lyric = $('lyric');
+      const chapter = $('chapter');
+      const lyricNote = $('lyricNote');
+      const memoryPhoto = $('memoryPhoto');
+      const memoryFrame = $('memoryFrame');
+      const memoryCaption = $('memoryCaption');
+      const memoryCount = $('memoryCount');
+      const memories = [
+        {src:'momen-01.jpg',caption:'hal-hal kecil yang ingin disimpan'},
+        {src:'momen-02.jpg',caption:'hari biasa yang terasa istimewa'},
+        {src:'momen-03.jpg',caption:'waktu yang berjalan lebih pelan'},
+        {src:'momen-04.jpg',caption:'tempat untuk saling menemukan'},
+        {src:'momen-05.jpg',caption:'dan cerita yang tinggal di rumah'}
+      ];
+      let memoryIndex = -1;
+      function showMemory(index) {
+        if (index === memoryIndex) return;
+        memoryIndex = index;
+        memoryFrame.classList.add('is-changing');
+        window.setTimeout(() => {
+          const item = memories[index];
+          memoryPhoto.src = item.src;
+          memoryCaption.textContent = item.caption;
+          memoryCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(memories.length).padStart(2,'0');
+          memoryPhoto.onload = () => memoryFrame.classList.remove('is-changing');
+          window.setTimeout(() => memoryFrame.classList.remove('is-changing'), 700);
+        }, 350);
+      }
+      const scenes = [
+        { at: 0, chapter: 'Sebuah rumah, pelan-pelan', lyric: 'Ada ruang yang belum selesai kita bayangkan.', note: 'Mulainya mungkin dari satu keinginan sederhana.', phase: 'decor', stamp: '00 — membayangkan' },
+        { at: 42.59, chapter: '01 / Hal-hal kecil', lyric: 'Urusan perabotan dan wangi-wangian', note: 'Membayangkan benda-benda kecil yang perlahan terasa akrab.', phase: 'decor', stamp: '01 — memilih hal-hal kecil' },
+        { at: 48.01, chapter: '02 / Selera yang bertemu', lyric: 'Kuserahkan pada seleramu yang lebih maju', note: 'Ada hal-hal yang ingin kita pilih bersama, dan ada yang dengan senang hati dipercayakan.', phase: 'style', stamp: '02 — memberi ruang pada selera' },
+        { at: 52.98, chapter: '03 / Menata ruang', lyric: 'Tapi tata ruang aku ikut pertimbangkan', note: 'Bukan cuma indah dilihat, tapi juga nyaman dijalani.', phase: 'plan', stamp: '03 — menggambar kemungkinan' },
+        { at: 58.03, chapter: '04 / Hari-hari yang sibuk', lyric: 'Karena kalau nanti kita punya kesibukan', note: 'Hari boleh berjalan ke arah masing-masing. Rumah tetap punya cahayanya sendiri.', phase: 'routine', stamp: '04 — hari bergerak' },
+        { at: 63.79, chapter: '05 / Meja panjang', lyric: 'Malam tetap kumpul di meja panjang ruang makan', note: 'Satu tempat untuk berhenti sebentar, sebelum esok dimulai lagi.', phase: 'evening', stamp: '05 — lampu ruang makan menyala' },
+        { at: 71.65, chapter: '06 / Cerita setelah hari panjang', lyric: 'Kita berbincang tentang hari yang panjang', note: 'Tentang hal-hal kecil yang terjadi, didengar tanpa perlu terburu-buru.', phase: 'talk', stamp: '06 — malam menjadi cerita' },
+        { at: 80.67, chapter: 'Sampai nanti', lyric: 'Semoga selalu ada waktu untuk pulang.', note: 'Rumah bukan hanya tempat yang selesai dibangun. Ia juga waktu yang kita sisihkan untuk satu sama lain.', phase: 'end', stamp: '07 — tetap pulang' }
+      ];
+      const format = value => {
+        if (!Number.isFinite(value) || value < 0) return '--:--';
+        const seconds = Math.floor(value);
+        return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+      };
+      showMemory(0);\n      let active = -1;
+      let isSeeking = false;
+
+      function setScene(index) {
+        if (index < 0 || index >= scenes.length || index === active) return;
+        active = index;
+        const scene = scenes[index];
+        lyric.classList.add('changing');
+        window.setTimeout(() => {
+          chapter.textContent = scene.chapter;
+          lyric.textContent = scene.lyric;
+          lyricNote.textContent = scene.note;
+          $('sceneStamp').textContent = scene.stamp;
+          lyric.classList.remove('changing');
+        }, 180);
+        frame.className = 'scene-frame phase-' + scene.phase;
+        frame.dataset.scene = String(index);
+      }
+
+      function sceneAt(time) {
+        let index = 0;
+        for (let i = 0; i < scenes.length; i++) {
+          if (time >= scenes[i].at) index = i;
+          else break;
+        }
+        return index;
+      }
+
+      function updateProgress() {
+        const current = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+        const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+        if (!isSeeking) {
+          $('currentTime').textContent = format(current);
+          $('progressFill').style.width = duration > 0 ? (current / duration * 100) + '%' : '0%';
+          $('progress').setAttribute('aria-valuemax', String(Math.round(duration)));
+          $('progress').setAttribute('aria-valuenow', String(Math.round(current)));
+        }
+        $('duration').textContent = duration > 0 ? format(duration) : '--:--';
+        setScene(sceneAt(current));
+        showMemory(Math.floor(current / 5) % memories.length);
+      }
+
+      async function play() {
+        try {
+          await audio.play();
+          page.classList.add('is-playing');
+          $('status').textContent = 'Sedang diputar';
+        } catch (error) {
+          $('status').textContent = 'Audio belum ditemukan. Pastikan song.mp3 ada di folder yang sama.';
+        }
+      }
+      function pause() {
+        audio.pause();
+        page.classList.remove('is-playing');
+        $('status').textContent = 'Dijeda';
+      }
+      function togglePlayback() {
+        if (audio.paused) play(); else pause();
+      }
+      function seekTo(time) {
+        const max = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Math.max(90, scenes[scenes.length - 1].at + 1);
+        audio.currentTime = Math.max(0, Math.min(time, max));
+        updateProgress();
+      }
+      function scrub(event) {
+        const bounds = $('progress').getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+        const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+        if (duration > 0) seekTo(ratio * duration);
+      }
+
+      $('startButton').addEventListener('click', play);
+      $('playButton').addEventListener('click', togglePlayback);
+      $('backButton').addEventListener('click', () => seekTo((audio.currentTime || 0) - 5));
+      $('forwardButton').addEventListener('click', () => seekTo((audio.currentTime || 0) + 5));
+      audio.addEventListener('play', () => { page.classList.add('is-playing'); $('status').textContent = 'Sedang diputar'; });
+      audio.addEventListener('pause', () => { page.classList.remove('is-playing'); if (!audio.ended) $('status').textContent = 'Dijeda'; });
+      audio.addEventListener('timeupdate', updateProgress);
+      audio.addEventListener('loadedmetadata', updateProgress);
+      audio.addEventListener('durationchange', updateProgress);
+      audio.addEventListener('ended', () => {
+        page.classList.remove('is-playing');
+        $('status').textContent = 'Selesai. Terima kasih sudah singgah.';
+        updateProgress();
+      });
+      $('progress').addEventListener('pointerdown', event => { isSeeking = true; $('progress').setPointerCapture(event.pointerId); scrub(event); });
+      $('progress').addEventListener('pointermove', event => { if (isSeeking) scrub(event); });
+      $('progress').addEventListener('pointerup', () => { isSeeking = false; updateProgress(); });
+      $('progress').addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight') { event.preventDefault(); seekTo((audio.currentTime || 0) + 5); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); seekTo((audio.currentTime || 0) - 5); }
+      });
+      audio.addEventListener('error', () => {
+        $('status').textContent = 'Audio tidak ditemukan. Unggah lagu sebagai song.mp3 di repositori.';
+      });
+      setScene(0);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
