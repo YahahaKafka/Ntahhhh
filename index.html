@@ -114,14 +114,14 @@
 
 
     /* Bingkai foto kenangan yang berganti mengikuti perjalanan lagu. */
-    .memory-frame{position:absolute;z-index:10;left:53%;top:26%;width:30%;height:27%;transform:rotate(.5deg);padding:8px 8px 24px;background:#f3e7d1;box-shadow:0 18px 38px rgba(40,25,14,.34),0 3px 8px rgba(40,25,14,.2);border:1px solid rgba(104,75,49,.24);transition:transform .7s ease,box-shadow .7s ease}
+    .memory-frame{position:absolute;z-index:10;left:53%;top:26%;width:30%;height:auto;transform:rotate(.5deg);padding:8px 8px 24px;background:#f3e7d1;box-shadow:0 18px 38px rgba(40,25,14,.34),0 3px 8px rgba(40,25,14,.2);border:1px solid rgba(104,75,49,.24);transition:transform .7s ease,box-shadow .7s ease}
     .memory-frame:before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:76px;height:20px;background:rgba(184,143,99,.72);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);z-index:2}
-    .memory-photo{width:100%;height:100%;object-fit:cover;display:block;opacity:1;transition:opacity .65s ease,transform 1.2s ease;filter:sepia(.08) saturate(.88)}
+    .memory-photo{width:100%;height:auto;aspect-ratio:1 / 1;object-fit:cover;display:block;opacity:1;transition:opacity .65s ease,transform 1.2s ease;filter:sepia(.08) saturate(.88)}
     .memory-frame.is-changing .memory-photo{opacity:0;transform:scale(1.035)}
     .memory-caption{position:absolute;bottom:13px;left:0;right:0;text-align:center;font:italic 14px var(--serif);color:#765a43;letter-spacing:.03em}
     .memory-count{position:absolute;right:15px;bottom:15px;font:8px var(--mono);letter-spacing:.12em;color:#987b5e}
     .scene-frame.phase-evening .memory-frame,.scene-frame.phase-talk .memory-frame,.scene-frame.phase-end .memory-frame{transform:rotate(1deg) scale(.97);box-shadow:0 20px 48px rgba(18,14,12,.48)}
-    @media(max-width:700px){.memory-frame{left:53%;top:26%;width:30%;height:27%;padding:6px 6px 20px}.memory-caption{font-size:8px;bottom:5px}.memory-count{bottom:6px;right:7px;font-size:6px}}
+    @media(max-width:700px){.memory-frame{left:53%;top:26%;width:30%;height:auto;padding:6px 6px 20px}.memory-caption{font-size:8px;bottom:5px}.memory-count{bottom:6px;right:7px;font-size:6px}}
 
     /* Progress visual changes follow each lyric chapter. */
     .scene-frame.phase-style .vase{transform:translateY(-3px) rotate(-5deg);filter:brightness(1.1)}
@@ -340,15 +340,15 @@
           window.setTimeout(() => memoryFrame.classList.remove('is-changing'), 700);
         }, 350);
       }
-      // Timestamp lirik digeser: 00:42.59 lagu asli menjadi 00:00 di halaman ini.
+      // Timestamp lirik dimulai dari 00:01.50, lalu mengikuti jeda asli antarbaris.
       const scenes = [
-        { at: 0, chapter: '01 / Hal-hal kecil', lyric: 'Urusan perabotan dan wangi-wangian', note: 'Membayangkan benda-benda kecil yang perlahan terasa akrab.', phase: 'decor', stamp: '01 — memilih hal-hal kecil' },
-        { at: 5.42, chapter: '02 / Selera yang bertemu', lyric: 'Kuserahkan pada seleramu yang lebih maju', note: 'Ada hal-hal yang ingin kita pilih bersama, dan ada yang dengan senang hati dipercayakan.', phase: 'style', stamp: '02 — memberi ruang pada selera' },
-        { at: 10.39, chapter: '03 / Menata ruang', lyric: 'Tapi tata ruang aku ikut pertimbangkan', note: 'Bukan cuma indah dilihat, tapi juga nyaman dijalani.', phase: 'plan', stamp: '03 — menggambar kemungkinan' },
-        { at: 15.44, chapter: '04 / Hari-hari yang sibuk', lyric: 'Karena kalau nanti kita punya kesibukan', note: 'Hari boleh berjalan ke arah masing-masing. Rumah tetap punya cahayanya sendiri.', phase: 'routine', stamp: '04 — hari bergerak' },
-        { at: 21.20, chapter: '05 / Meja panjang', lyric: 'Malam tetap kumpul di meja panjang ruang makan', note: 'Satu tempat untuk berhenti sebentar, sebelum esok dimulai lagi.', phase: 'evening', stamp: '05 — lampu ruang makan menyala' },
-        { at: 29.06, chapter: '06 / Cerita setelah hari panjang', lyric: 'Kita berbincang tentang hari yang panjang', note: 'Tentang hal-hal kecil yang terjadi, didengar tanpa perlu terburu-buru.', phase: 'talk', stamp: '06 — malam menjadi cerita' },
-        { at: 38.08, chapter: 'Sampai nanti', lyric: 'Semoga selalu ada waktu untuk pulang.', note: 'Rumah bukan hanya tempat yang selesai dibangun. Ia juga waktu yang kita sisihkan untuk satu sama lain.', phase: 'end', stamp: '07 — tetap pulang' }
+        { at: 1.5, chapter: '01 / Hal-hal kecil', lyric: 'Urusan perabotan dan wangi-wangian', note: 'Membayangkan benda-benda kecil yang perlahan terasa akrab.', phase: 'decor', stamp: '01 — memilih hal-hal kecil' },
+        { at: 6.92, chapter: '02 / Selera yang bertemu', lyric: 'Kuserahkan pada seleramu yang lebih maju', note: 'Ada hal-hal yang ingin kita pilih bersama, dan ada yang dengan senang hati dipercayakan.', phase: 'style', stamp: '02 — memberi ruang pada selera' },
+        { at: 11.89, chapter: '03 / Menata ruang', lyric: 'Tapi tata ruang aku ikut pertimbangkan', note: 'Bukan cuma indah dilihat, tapi juga nyaman dijalani.', phase: 'plan', stamp: '03 — menggambar kemungkinan' },
+        { at: 16.94, chapter: '04 / Hari-hari yang sibuk', lyric: 'Karena kalau nanti kita punya kesibukan', note: 'Hari boleh berjalan ke arah masing-masing. Rumah tetap punya cahayanya sendiri.', phase: 'routine', stamp: '04 — hari bergerak' },
+        { at: 22.70, chapter: '05 / Meja panjang', lyric: 'Malam tetap kumpul di meja panjang ruang makan', note: 'Satu tempat untuk berhenti sebentar, sebelum esok dimulai lagi.', phase: 'evening', stamp: '05 — lampu ruang makan menyala' },
+        { at: 30.56, chapter: '06 / Cerita setelah hari panjang', lyric: 'Kita berbincang tentang hari yang panjang', note: 'Tentang hal-hal kecil yang terjadi, didengar tanpa perlu terburu-buru.', phase: 'talk', stamp: '06 — malam menjadi cerita' },
+        { at: 39.58, chapter: 'Sampai nanti', lyric: 'Semoga selalu ada waktu untuk pulang.', note: 'Rumah bukan hanya tempat yang selesai dibangun. Ia juga waktu yang kita sisihkan untuk satu sama lain.', phase: 'end', stamp: '07 — tetap pulang' }
       ];
       const format = value => {
         if (!Number.isFinite(value) || value < 0) return '--:--';
