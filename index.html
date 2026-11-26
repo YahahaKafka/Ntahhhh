@@ -113,15 +113,97 @@
     .night-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,42,46,.12),rgba(32,31,29,.4));z-index:7;opacity:0;transition:opacity 2s;pointer-events:none}
 
 
-    /* Bingkai foto kenangan yang berganti mengikuti perjalanan lagu. */
-    .memory-frame{position:absolute;z-index:10;left:53%;top:26%;width:30%;height:auto;transform:rotate(.5deg);padding:8px 8px 24px;background:#f3e7d1;box-shadow:0 18px 38px rgba(40,25,14,.34),0 3px 8px rgba(40,25,14,.2);border:1px solid rgba(104,75,49,.24);transition:transform .7s ease,box-shadow .7s ease}
-    .memory-frame:before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:76px;height:20px;background:rgba(184,143,99,.72);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);z-index:2}
-    .memory-photo{width:100%;height:auto;aspect-ratio:1 / 1;object-fit:cover;display:block;opacity:1;transition:opacity .65s ease,transform 1.2s ease;filter:sepia(.08) saturate(.88)}
-    .memory-frame.is-changing .memory-photo{opacity:0;transform:scale(1.035)}
-    .memory-caption{position:absolute;bottom:13px;left:0;right:0;text-align:center;font:italic 14px var(--serif);color:#765a43;letter-spacing:.03em}
-    .memory-count{position:absolute;right:15px;bottom:15px;font:8px var(--mono);letter-spacing:.12em;color:#987b5e}
-    .scene-frame.phase-evening .memory-frame,.scene-frame.phase-talk .memory-frame,.scene-frame.phase-end .memory-frame{transform:rotate(1deg) scale(.97);box-shadow:0 20px 48px rgba(18,14,12,.48)}
-    @media(max-width:700px){.memory-frame{left:53%;top:26%;width:30%;height:auto;padding:6px 6px 20px}.memory-caption{font-size:8px;bottom:5px}.memory-count{bottom:6px;right:7px;font-size:6px}}
+    /* Bingkai foto kenangan yang menempel di dinding */
+.memory-frame {
+  position: absolute;
+  z-index: 1;
+  left: 58%;
+  top: 26%;
+  width: 19%;
+  height: auto;
+  transform: rotate(.5deg);
+  padding: 5px 5px 15px;
+  background: #f3e7d1;
+  box-shadow: 0 10px 24px rgba(40,25,14,.28);
+  border: 1px solid rgba(104,75,49,.24);
+  transition: transform .7s ease, box-shadow .7s ease;
+}
+
+.memory-frame:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  transform: translateX(-50%);
+  width: 55px;
+  height: 16px;
+  background: rgba(184,143,99,.72);
+  clip-path: polygon(5% 0,95% 0,100% 100%,0 100%);
+  z-index: 2;
+}
+
+.memory-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  opacity: 1;
+  transition: opacity .65s ease, transform 1.2s ease;
+  filter: sepia(.08) saturate(.88);
+}
+
+.memory-frame.is-changing .memory-photo {
+  opacity: 0;
+  transform: scale(1.035);
+}
+
+.memory-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: italic 11px var(--serif);
+  color: #765a43;
+  letter-spacing: .03em;
+}
+
+.memory-count {
+  position: absolute;
+  right: 9px;
+  bottom: 10px;
+  font: 7px var(--mono);
+  color: #987b5e;
+}
+
+.scene-frame.phase-evening .memory-frame,
+.scene-frame.phase-talk .memory-frame,
+.scene-frame.phase-end .memory-frame {
+  transform: rotate(1deg) scale(.97);
+  box-shadow: 0 12px 28px rgba(18,14,12,.4);
+}
+
+@media(max-width:700px) {
+  .memory-frame {
+    left: 58%;
+    top: 26%;
+    width: 19%;
+    height: auto;
+    padding: 4px 4px 13px;
+  }
+
+  .memory-caption {
+    font-size: 7px;
+    bottom: 4px;
+  }
+
+  .memory-count {
+    bottom: 5px;
+    right: 6px;
+    font-size: 5px;
+  }
+}
 
     /* Progress visual changes follow each lyric chapter. */
     .scene-frame.phase-style .vase{transform:translateY(-3px) rotate(-5deg);filter:brightness(1.1)}
@@ -225,7 +307,7 @@
 <body>
   <div class="page" id="page">
     <header class="masthead">
-      <div class="brand"><strong>Sal Priadi</strong> &nbsp;/&nbsp; Usahakan Rumah Itu</div>
+      <div class="brand"><strong>Sal Priadi</strong> &nbsp;/&nbsp; Kita Usahakan Rumah Itu</div>
       <div class="edition">Sebuah rumah, pelan-pelan <span>✳</span></div>
     </header>
 
